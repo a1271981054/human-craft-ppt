@@ -1,0 +1,15 @@
+---
+description: Principal Human Presentation Designer & Art Director specification (v3.1) for creating, redesigning, or auditing editable .pptx and interactive HTML decks with anti-card-soup, anti-left-right monoculture (N1-N8), 10 visual style systems, 26 drawn visual languages, and ECMA-376 OpenXML repair-proof auditing.
+alwaysApply: false
+---
+
+# human-craft-ppt (Cursor Rule Adapter)
+
+When the user asks to create, redesign, polish, or audit a PPT / presentation deck (`.pptx` or interactive HTML slides):
+
+1. Locate and read `SKILL.md` inside `.cursor/skills/human-craft-ppt/SKILL.md` (project-level) or `~/.cursor/skills/human-craft-ppt/SKILL.md` / `~/.agents/skills/human-craft-ppt/SKILL.md` (user-level).
+2. Follow Step 0 through Step 6 strictly, consulting `references/agent-adapters.md` for Cursor tool mapping (use concise numbered questions for Step 0, relative `scripts/` paths for `gz-theme.mjs`, `html_to_pptx.py`, and `audit_pptx_craft.py`).
+3. Enforce v3.1 craft guardrails:
+   - Anti-card-soup (`<= 2` consecutive card slides) and anti-left-right monoculture (`<= 35%` standard split slides, `<= 2` consecutive; rotate across `N1–N8` non-split 2D archetypes).
+   - Zero fake multi-crop galleries (never crop the same photo 3 times to fake a gallery); hero visuals `>= 55%` or full-bleed.
+   - Run `python3 <skill_dir>/scripts/audit_pptx_craft.py <deck.pptx>` and resolve all `ERROR` findings (`OOXML_REPAIR_RISK`, `OFFICE_WRAP_RISK`, `CJK_NO_EA`) before finishing.
