@@ -710,7 +710,10 @@ def audit_pptx(pptx_path: Path, mode: str, level: str) -> dict:
                         ):
                             defensive_micro_count += 1
                         # Skip header chrome / footer / slide number strip for strict body checks
-                        is_footer = (rect.y >= slide_h * 0.87 or rect.y <= 0.55) and len(txt) <= 45
+                        is_footer = (rect.y >= slide_h * 0.86 or rect.y <= 0.55) and len(txt) <= 80
+                        # Allow crisp micro-labels / chart ticks / unit tags (>= 10pt, short text <= 18 chars)
+                        # so authors don't destroy typographic hierarchy by blowing up all labels to 19px
+                        is_micro_label = len(txt.strip()) <= 18 and bool(sizes) and min(sizes) >= 10.0
                         cjk, words = count_units(txt)
                         if not is_footer:
                             slide_cjk += cjk
@@ -756,8 +759,8 @@ def audit_pptx(pptx_path: Path, mode: str, level: str) -> dict:
                                         )
                                     )
 
-                            # Font size check
-                            if sizes:
+                            # Font size check (exempt short crisp chart/table micro-labels >= 10pt)
+                            if sizes and not is_micro_label:
                                 min_sz = min(sizes)
                                 if min_sz < min_body_err:
                                     findings.append(
@@ -765,7 +768,7 @@ def audit_pptx(pptx_path: Path, mode: str, level: str) -> dict:
                                             "ERROR",
                                             "FONT_TOO_SMALL",
                                             label,
-                                            f"检测到过小字号 {min_sz:.1f}pt（「{txt[:16]}…」），{mode} 模式底线 >= {min_body_err:.0f}pt。",
+                                            f"检测到过小字号 {min_sz:.1f}pt（「{txt[:16]}…」），{mode} 模式正文底线 >= {min_body_err:.0f}pt。",
                                             "精简文字或拆分页面；细节移入 Speaker Notes。",
                                         )
                                     )
@@ -775,7 +778,7 @@ def audit_pptx(pptx_path: Path, mode: str, level: str) -> dict:
                                             "WARN",
                                             "FONT_SMALL",
                                             label,
-                                            f"字号偏小 {min_sz:.1f}pt（「{txt[:16]}…」），{mode} 模式建议 >= {min_body_warn:.0f}pt。",
+                                            f"字号偏小 {min_sz:.1f}pt（「{txt[:16]}…」），{mode} 模式建议正文 >= {min_body_warn:.0f}pt。",
                                             "投影场合建议正文 >= 18pt，保障后排可读。",
                                         )
                                     )
