@@ -1,54 +1,16 @@
 # human-craft-ppt
 
-面向多款 AI Agent 客户端的演示文稿艺术指导与可编辑 `.pptx` / `.pdf` 工程规范 Skill（**v3.4.0**），覆盖日常职场汇报（季度复盘、跨部门排期、学术答辩、B2B 提案、管理洞察）与发布会级 Keynote（融资路演、产品发布、年度述职）。
+面向多款 AI Agent 客户端的演示文稿艺术指导与可编辑 `.pptx` / `.pdf` 工程规范 Skill，覆盖日常职场汇报（季度复盘、跨部门排期、学术答辩、B2B 提案、管理洞察）与发布会级 Keynote（融资路演、产品发布、年度述职）。
 
-v3.4 结合 **Behance（Deck Supply / Pawvera）、Dribbble（Ovento）与 Pitch（Apple 风 Launch / Lattice）** 的真实高赞现代演示配色，将日常职场模板与实测对比全面升级为清透、舒服、不重样的现代色盘，落定五项核心能力：
-- **清透现代配色 + 像素等比图表（v3.4 新增）**：升级 [workplace-light-patterns.md](./references/workplace-light-patterns.md)，清掉脏暗砖红、发黄米灰和刺眼红黑撞色，改用午夜靛蓝冰青、午夜松青雪白翡翠、柔光鸢尾靛紫、珍珠洁净室天青与暖香槟曜石黑 5 套独立色盘。
-- **去「高级 AI 味」硬红线（P0）**：禁彩色装饰竖条/横条、禁每组文字套半透明玻璃框、禁四角堆砌无信息增量的全大写英文角标，单页严守单一主强调色，并内置自动化扫描规则（`ACCENT_STRIPE_SPAM` / `DEFENSIVE_MICRO_CHROME` / `MULTI_ACCENT_CLUTTER`）。
-- **极简人话与防杠括号清零**：正文严守 40–65 字人话表达，所有统计口径、分母与测试备注自动收纳至演讲者备注（Speaker Notes）。
-- **即拷即用提示词 + 常见问题 + DSH 一键安装（P2）**：给出 4 套直接可复制的开场指令与费用、生图、无图降级说明。
-- **16:9 演示 PDF 与 A4 阅读 PDF 双导出（P3）**：内置 `scripts/html_to_pdf.py`，一份 HTML 源码同步输出可编辑 `.pptx` 与矢量文字可选中的打印级 `.pdf`。
-
----
-
-## v3.4 日常职场与学术清透配色实测（5 组新对比）
-
-> **核心理念：配色清透高级、字极少说人话、把数据做成平面构成、让摄影和图表融为一体。** 下方 5 组案例分别采用 5 套互不重样的现代色盘，全部通过 `audit_pptx_craft.py` 自动化体检（**`0 ERROR`**）及独立盲测复核（9.4/10，0 P0），所有统计与测算口径完整保存在演讲者备注（Speaker Notes）中。
-
-![v3.4 5 组日常职场与学术 Before/After 对比总览](./docs/showcase/v32_workplace_5cases.jpg)
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/showcase/v32_01_q3_review.jpg" alt="01 季度经营复盘：深邃午夜靛蓝配冰蓝极光等比阶梯条" width="100%" />
-      <br /><sub><b>v3.4 · 01 经营复盘</b>（午夜靛蓝 × 冰蓝极光：严格 52:24:14 零基线等比阶梯条）</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/showcase/v32_02_gantt_schedule.jpg" alt="02 双十一项目排期：午夜松青、纯雪白与翡翠青柠封版闸门柱" width="100%" />
-      <br /><sub><b>v3.4 · 02 项目排期</b>（午夜松青 × 纯雪白 × 亮翡翠：满高封版闸门柱与四线汇聚箭线）</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/showcase/v32_03_academic_defense.jpg" alt="03 学术答辩实验页：柔光鸢尾紫白、纯白帕累托散点与三线表" width="100%" />
-      <br /><sub><b>v3.4 · 03 学术答辩</b>（柔光鸢尾白 × 雅致靛紫：直角芯片微距 + 精准帕累托散点与三线表）</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/showcase/v32_04_b2b_proposal.jpg" alt="04 光学产线改造方案：珍珠洁净室实景、光学天青准星、35倍标尺条与1/63等比圆" width="100%" />
-      <br /><sub><b>v3.4 · 04 方案对照</b>（珍珠白洁净室 × 光学天青：镜片准星 + 35× 标尺条 + 同直径虚线圈 1/63 面积圆）</sub>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">
-      <img src="./docs/showcase/v32_05_editorial_essay.jpg" alt="05 团队效率洞察：暖香槟亚麻配曜石黑 96 格静谧专注矩阵" width="52%" />
-      <br /><sub><b>v3.4 · 05 效率洞察</b>（暖香槟亚麻 × 曜石黑：96 格静奢比例矩阵 + 128px 象牙白巨数）</sub>
-    </td>
-  </tr>
-</table>
+核心能力包含：
+- **去「高级 AI 味」硬红线**：禁彩色装饰竖条/横条、禁每组文字套半透明玻璃框、禁四角堆砌无信息增量的全大写英文角标，单页严守单一主强调色，并内置自动化扫描规则（`ACCENT_STRIPE_SPAM` / `DEFENSIVE_MICRO_CHROME` / `MULTI_ACCENT_CLUTTER`）。
+- **日常职场与发布会双修**：内置 [workplace-light-patterns.md](./references/workplace-light-patterns.md)，兼顾日常浅色汇报与发布会大视觉大片。
+- **即拷即用提示词 + 常见问题 + DSH 一键安装**：给出 4 套直接可复制的开场指令与费用、生图、无图降级说明。
+- **16:9 演示 PDF 与 A4 阅读 PDF 双导出**：内置 `scripts/html_to_pdf.py`，一份 HTML 源码同步输出可编辑 `.pptx` 与矢量文字可选中的打印级 `.pdf`。
 
 ---
 
-## v3.1 发布会与跨行业视觉实测（20 组全景 + 精选 8 组）
+## 发布会与跨行业视觉实测（20 组全景 + 精选 8 组）
 
 > 以下为大视觉发布会、品牌大片与 3D 雕塑路线实测，数据同为虚构演示案例。
 
