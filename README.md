@@ -10,37 +10,37 @@ v3.2 重点回应真实用户反馈，新增四项核心升级：
 
 ---
 
-## v3.2 日常职场与学术去 AI 味实测（5 组全新对比）
+## v3.2 日常职场与学术去 AI 味实测（5 组全出血光影背景对比）
 
-> 下方 5 组案例均经过跨三平台参考看图（Pitch / Pitch Deck Inspo / Pentagram）、`audit_pptx_craft.py` 自动化体检（`0 ERROR`）以及 5 轮 3 角色独立盲测收敛（终审三方全 `PASS`：创意总监 `8.7/10`、叙事数据官 `9.0/10`、投影质检员 `9.0/10`）。案例数字均为效果演示用的模拟数据。
+> **核心理念：去 AI 味不等于做成干巴巴的纯白 Word。** 下方 5 组日常职场与学术案例全部采用定制 `16:9` 全出血建筑光影、材质浮雕与电影静物背景（预留 60%–78% 干净净空区），配合零卡片、零彩条、零英文角标与单主色排版，经过跨三平台参考看图（Pitch / Pitch Deck Inspo / Pentagram）、`audit_pptx_craft.py` 自动化体检（`0 ERROR`）及多轮 3 角色独立盲测迭代。案例数字均为效果演示用的模拟数据。
 
 ![v3.2 5 组日常职场与学术 Before/After 对比总览](./docs/showcase/v32_workplace_5cases.jpg)
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/showcase/v32_01_q3_review.jpg" alt="01 季度经营复盘：零框线归因条（纯无图）" width="100%" />
-      <br /><sub><b>v3.2 · 01 经营复盘</b>（纯无图 · 零框线全样本归因条 + 单一陶土红）</sub>
+      <img src="./docs/showcase/v32_01_q3_review.jpg" alt="01 季度经营复盘：暖光洞石建筑折面全出血 + 零框线归因条" width="100%" />
+      <br /><sub><b>v3.2 · 01 经营复盘</b>（暖光洞石折面居左全出血 + 右侧无框全样本归因条）</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/showcase/v32_02_gantt_schedule.jpg" alt="02 跨部门项目排期：发丝线甘特（纯无图）" width="100%" />
-      <br /><sub><b>v3.2 · 02 项目排期</b>（纯无图 · 白底发丝线甘特 + 唯一钴蓝阻塞门禁）</sub>
+      <img src="./docs/showcase/v32_02_gantt_schedule.jpg" alt="02 跨部门项目排期：现代建筑中庭全出血 + 发丝线甘特" width="100%" />
+      <br /><sub><b>v3.2 · 02 项目排期</b>（拉丝铝梁与浅石中庭全出血 + 唯一钴蓝阻塞门禁）</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/showcase/v32_03_academic_defense.jpg" alt="03 学术答辩实验页：帕累托散点 + 三线表（纯无图）" width="100%" />
-      <br /><sub><b>v3.2 · 03 学术答辩</b>（纯无图 · 严格离散帕累托前沿 + 顶刊三线表）</sub>
+      <img src="./docs/showcase/v32_03_academic_defense.jpg" alt="03 学术答辩实验页：Nature 级光学棱镜石材全出血 + 帕累托与三线表" width="100%" />
+      <br /><sub><b>v3.2 · 03 学术答辩</b>（Nature 级光学棱镜焦散石材 + 严格离散帕累托与三线表）</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/showcase/v32_04_b2b_proposal.jpg" alt="04 B2B 质检改造方案：自然光实景 + 无框对称对照" width="100%" />
-      <br /><sub><b>v3.2 · 04 方案对照</b>（顶部自然光洁净车间 + 同口径无框数字对照）</sub>
+      <img src="./docs/showcase/v32_04_b2b_proposal.jpg" alt="04 B2B 质检改造方案：全出血阳光洁净室无缝溶底 + 零白卡对照" width="100%" />
+      <br /><sub><b>v3.2 · 04 方案对照</b>（极星展厅级阳光光学洁净室全出血 + 右侧无框巨数对照）</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="./docs/showcase/v32_05_editorial_essay.jpg" alt="05 管理思想分享页：Pentagram 式半幅全出血 + 暖纸留白" width="52%" />
-      <br /><sub><b>v3.2 · 05 杂志留白</b>（Pentagram 式右半全出血实拍 + 暖纸大留白）</sub>
+      <img src="./docs/showcase/v32_05_editorial_essay.jpg" alt="05 管理洞察分享页：Kinfolk 暮色暗暖书房全出血大片" width="52%" />
+      <br /><sub><b>v3.2 · 05 管理洞察</b>（Kinfolk 暮色百叶光影书房全出血 + 左侧丝绒暗影暖金大字）</sub>
     </td>
   </tr>
 </table>
