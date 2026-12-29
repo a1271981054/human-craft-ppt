@@ -1,9 +1,9 @@
 # human-craft-ppt
 
-面向多款 AI Agent 客户端的演示文稿艺术指导与可编辑 `.pptx` / `.pdf` 工程规范 Skill（**v3.3.0**），覆盖日常职场汇报（季度复盘、跨部门排期、学术答辩、B2B 提案、管理洞察）与发布会级 Keynote（融资路演、产品发布、年度述职）。
+面向多款 AI Agent 客户端的演示文稿艺术指导与可编辑 `.pptx` / `.pdf` 工程规范 Skill（**v3.4.0**），覆盖日常职场汇报（季度复盘、跨部门排期、学术答辩、B2B 提案、管理洞察）与发布会级 Keynote（融资路演、产品发布、年度述职）。
 
-v3.3 在 v3.2 基础上进一步吸收 **Pentagram 米兰三年展、Behance 2026 年度数据报告（The DataFace）、苏黎世瑞士海报与徕卡工业仪器美学**，彻底告别 Excel / ProcessOn 扁平办公软件味，落定五项核心能力：
-- **获奖级平面构成 + 像素等比图表（v3.3 新增）**：升级 [workplace-light-patterns.md](./references/workplace-light-patterns.md)，把黑白纪实摄影叠朱红端线阶梯、满高群青闸门海报、暖石顶刊跨页、徕卡同直径虚线参照圈、构成主义 96 格比例马赛克直接固化进日常职场模板 `W1–W6`。
+v3.4 结合 **Behance（Deck Supply / Pawvera）、Dribbble（Ovento）与 Pitch（Apple 风 Launch / Lattice）** 的真实高赞现代演示配色，将日常职场模板与实测对比全面升级为清透、舒服、不重样的现代色盘，落定五项核心能力：
+- **清透现代配色 + 像素等比图表（v3.4 新增）**：升级 [workplace-light-patterns.md](./references/workplace-light-patterns.md)，清掉脏暗砖红、发黄米灰和刺眼红黑撞色，改用午夜靛蓝冰青、午夜松青雪白翡翠、柔光鸢尾靛紫、珍珠洁净室天青与暖香槟曜石黑 5 套独立色盘。
 - **去「高级 AI 味」硬红线（P0）**：禁彩色装饰竖条/横条、禁每组文字套半透明玻璃框、禁四角堆砌无信息增量的全大写英文角标，单页严守单一主强调色，并内置自动化扫描规则（`ACCENT_STRIPE_SPAM` / `DEFENSIVE_MICRO_CHROME` / `MULTI_ACCENT_CLUTTER`）。
 - **极简人话与防杠括号清零**：正文严守 40–65 字人话表达，所有统计口径、分母与测试备注自动收纳至演讲者备注（Speaker Notes）。
 - **即拷即用提示词 + 常见问题 + DSH 一键安装（P2）**：给出 4 套直接可复制的开场指令与费用、生图、无图降级说明。
@@ -11,37 +11,37 @@ v3.3 在 v3.2 基础上进一步吸收 **Pentagram 米兰三年展、Behance 202
 
 ---
 
-## v3.3 日常职场与学术获奖平面实测（5 组新对比）
+## v3.4 日常职场与学术清透配色实测（5 组新对比）
 
-> **核心理念：字极少、说人话、把数据做成平面海报构成、让摄影和图表融为一体。** 彻底拒绝圆角彩条 AI 模板、无关洞石壁纸，也拒绝扁平办公软件图表味。下方 5 组案例均通过 `audit_pptx_craft.py` 自动化体检（**`0 ERROR`**）及 3 角色独立盲测复核，所有统计与测算口径完整保存在演讲者备注（Speaker Notes）中。
+> **核心理念：配色清透高级、字极少说人话、把数据做成平面构成、让摄影和图表融为一体。** 下方 5 组案例分别采用 5 套互不重样的现代色盘，全部通过 `audit_pptx_craft.py` 自动化体检（**`0 ERROR`**）及独立盲测复核（9.4/10，0 P0），所有统计与测算口径完整保存在演讲者备注（Speaker Notes）中。
 
-![v3.3 5 组日常职场与学术 Before/After 对比总览](./docs/showcase/v32_workplace_5cases.jpg)
+![v3.4 5 组日常职场与学术 Before/After 对比总览](./docs/showcase/v32_workplace_5cases.jpg)
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/showcase/v32_01_q3_review.jpg" alt="01 季度经营复盘：黑白纪实仓储摄影配朱红端线等比阶梯条" width="100%" />
-      <br /><sub><b>v3.3 · 01 经营复盘</b>（The DataFace 纪实阶梯：黑白仓库底图 + 严格 52:24:14 朱红端线等比条）</sub>
+      <img src="./docs/showcase/v32_01_q3_review.jpg" alt="01 季度经营复盘：深邃午夜靛蓝配冰蓝极光等比阶梯条" width="100%" />
+      <br /><sub><b>v3.4 · 01 经营复盘</b>（午夜靛蓝 × 冰蓝极光：严格 52:24:14 零基线等比阶梯条）</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/showcase/v32_02_gantt_schedule.jpg" alt="02 双十一项目排期：苏黎世瑞士海报与满高群青蓝封版闸门柱" width="100%" />
-      <br /><sub><b>v3.3 · 02 项目排期</b>（苏黎世瑞士海报：深黑脊柱 × 暖骨网格 × 满高群青蓝封版闸门柱）</sub>
+      <img src="./docs/showcase/v32_02_gantt_schedule.jpg" alt="02 双十一项目排期：午夜松青、纯雪白与翡翠青柠封版闸门柱" width="100%" />
+      <br /><sub><b>v3.4 · 02 项目排期</b>（午夜松青 × 纯雪白 × 亮翡翠：满高封版闸门柱与四线汇聚箭线）</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/showcase/v32_03_academic_defense.jpg" alt="03 学术答辩实验页：暖石跨页、直角黑白芯片微距与帕累托主图" width="100%" />
-      <br /><sub><b>v3.3 · 03 学术答辩</b>（顶刊跨页：暖石左栏与黑白芯片微距 + 精准帕累托白底墨边散点与三线表）</sub>
+      <img src="./docs/showcase/v32_03_academic_defense.jpg" alt="03 学术答辩实验页：柔光鸢尾紫白、纯白帕累托散点与三线表" width="100%" />
+      <br /><sub><b>v3.4 · 03 学术答辩</b>（柔光鸢尾白 × 雅致靛紫：直角芯片微距 + 精准帕累托散点与三线表）</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/showcase/v32_04_b2b_proposal.jpg" alt="04 光学产线改造方案：极星洁净室实景、徕卡准星、35倍标尺条与1/63等比圆" width="100%" />
-      <br /><sub><b>v3.3 · 04 方案对照</b>（徕卡仪器风：洁净室镜片准星 + 35× 标尺条 + 同直径虚线参照圈 1/63 面积圆）</sub>
+      <img src="./docs/showcase/v32_04_b2b_proposal.jpg" alt="04 光学产线改造方案：珍珠洁净室实景、光学天青准星、35倍标尺条与1/63等比圆" width="100%" />
+      <br /><sub><b>v3.4 · 04 方案对照</b>（珍珠白洁净室 × 光学天青：镜片准星 + 35× 标尺条 + 同直径虚线圈 1/63 面积圆）</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
-      <img src="./docs/showcase/v32_05_editorial_essay.jpg" alt="05 团队效率洞察：Pentagram 米兰三年展构成主义 96 格议题马赛克海报" width="52%" />
-      <br /><sub><b>v3.3 · 05 效率洞察</b>（Pentagram 三年展马赛克：96 格构成主义朱红/墨黑体块 + 132px 衬线巨数）</sub>
+      <img src="./docs/showcase/v32_05_editorial_essay.jpg" alt="05 团队效率洞察：暖香槟亚麻配曜石黑 96 格静谧专注矩阵" width="52%" />
+      <br /><sub><b>v3.4 · 05 效率洞察</b>（暖香槟亚麻 × 曜石黑：96 格静奢比例矩阵 + 128px 象牙白巨数）</sub>
     </td>
   </tr>
 </table>

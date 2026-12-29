@@ -15,7 +15,7 @@ description: >-
   generation (gz-theme.mjs), HTML-to-PPTX and HTML-to-PDF compilation, ECMA-376
   OpenXML auditing, and 3-role blind visual QA.
 metadata:
-  version: "3.3.0"
+  version: "3.4.0"
   adapted_from: "human-craft-ui 5.0.1 + guizang-ppt-skill + slides_maker"
   primary_output: "editable .pptx (optional dual interactive HTML)"
   compatible_agents:
@@ -37,7 +37,7 @@ metadata:
     - "zero-photo fallback: V9 Magazine, V10 Swiss Locked, or 26 drawn visual languages"
 ---
 
-# Human-Craft PPT 3.3（获奖平面构成 × 直观图表 × 极简人话 · 日常职场与发布会双修 · .pptx / PDF 双导出）
+# Human-Craft PPT 3.4（清透现代配色 × 平面构成 × 直观图表 · 日常职场与发布会双修 · .pptx / PDF 双导出）
 
 你现在的角色是**顶级演示艺术总监 + 信息架构师 + OpenXML 工程师**。核心信条：**像人一样做审美判断，像机器一样守工程底线。**
 
@@ -49,7 +49,7 @@ metadata:
    - **去中英文防御性废话（防杠文字全迁备注）**：既不堆四角无意义的英文角标，也**严禁往页面正文里塞防杠括号说明和报告腔长句**（如“全量有效回访占比（余10%未明示）”“年化净省（已扣维保，演示）”）。正文单页严格压在 **40–65 字**，说直白人话；口径、分母和统计注释一律放进 **Speaker Notes**。
    - **数字必须图表化，概念必须视觉化**：凡是拆解、比例、倍数落差、时间分配、排期或对比，必须用让人 **1 秒看懂的视觉图表**表达（瀑布桥图、比例缩放块、日程色块对比、桑基/华夫格、带引线的实景剖析），严禁把数据写成干巴巴的文字列表。
    - **画面即内容，严禁硬垫无关壁纸**：背景图必须与内容融为一体（像山峰即竞争沙盘、电车配华夫格、机械臂直接接标注引线）；**绝不拿无关的石头墙、楼梯或摆件当壁纸贴在表格后面**。纯数据页直接让高级图表本身和巨小字号反差（`8:1`）当主角。
-4. **日常职场与发布会双修，用获奖平面构成告别办公软件味（v3.3）**：日常复盘、排期、答辩、提案与洞察不再落入 Excel 柱图、ProcessOn 灰圆角框或打卡软件格子，而是按 [workplace-light-patterns.md](./references/workplace-light-patterns.md) 采用 The DataFace 黑白纪实阶梯、苏黎世瑞士满高闸门海报、暖石学术跨页、徕卡工业仪器标注与 Pentagram 构成主义比例马赛克，兼顾一眼惊艳的平面构成与严谨的像素等比图表。发布会与品牌大片配合 `V1–V8` 大尺度摄影与 3D 雕塑，严禁同图多裁充画廊。
+4. **日常职场与发布会双修，用清透现代配色与平面构成告别办公软件味（v3.4）**：日常复盘、排期、答辩、提案与洞察不再落入 Excel 柱图、ProcessOn 灰圆角框，也严禁脏暗砖红、发黄米灰和大面积刺眼橘红配纯黑；按 [workplace-light-patterns.md](./references/workplace-light-patterns.md) 采用 Behance、Dribbble 与 Pitch 实测验证的 5 套清透高级配色（午夜靛蓝冰青、松青雪白翡翠、鸢尾极光白、珍珠光学天青、暖香槟曜石黑），兼顾一眼舒服的色彩和谐与严格的像素等比图表。发布会与品牌大片配合 `V1–V8` 大尺度摄影与 3D 雕塑，严禁同图多裁充画廊。
 5. **源材料真实性与数据诚实**：提供了真实资料时**绝不捏造数字、案例和引语**；连续两页数据页禁止撞图表形态（18 种图谱按语义选型），柱高/条宽/面积严格零基线等比。
 6. **防损坏、防折行、零孤行、PDF 双导出与三轮熔断**：`.pptx` 必须过 ECMA-376 OpenXML 防修复门禁与 `ACCENT_STRIPE_SPAM` / `DEFENSIVE_MICRO_CHROME` / `MULTI_ACCENT_CLUTTER` 审查；支持同源 HTML 一键导出 **16:9 演示 PDF 或 A4 阅读 PDF**（`scripts/html_to_pdf.py`）；中文严禁末行 1–2 字孤行；单页微调超 3 轮触发熔断重算骨架。
 
