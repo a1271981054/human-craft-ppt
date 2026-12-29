@@ -1,25 +1,19 @@
 ---
 name: human-craft-ppt
 description: >-
-  Principal Human Presentation Designer & Art Director specification (v3.1) for
-  editable .pptx decks and interactive standalone HTML decks across all
-  scenarios (keynotes, year-end reviews, business proposals, board reports,
-  pitch decks, and courseware). Integrates a mandatory 5-10 question pre-design
-  discovery interview, multi-platform modern PPT visual research, the Taste
-  Protocol (boldness dial, protected signature move, Block Dependency Audit,
-  33-concept visual routing, Semantic Colour Ledger, Source Fidelity floor, and
-  3-cycle loop breaker), anti-left-right split monoculture (<=35% / <=2
-  consecutive + 8 non-split 2D archetypes), 10 flagship visual style systems
-  (including Editorial Magazine × E-Ink & Swiss International Locked Mode) + 26
-  no-photo drawn visual languages, OKLCH+WCAG+APCA constrained brand theme
-  generation (gz-theme.mjs), deep AI image fusion (zero fake multi-crop, 3D
-  sculptural materiality, <=2 concurrent image gen) + CleanShot X screenshot
-  framing, 18 varied data visualization patterns, HTML-first editable .pptx
-  compilation + interactive HTML presenter mode, ECMA-376 repair-proof OpenXML
-  auditing (including OFFICE_WRAP_RISK, CJK_NO_EA, and zero CJK widows), and
+  Principal Human Presentation Designer & Art Director specification (v3.2) for
+  editable .pptx, print-ready 16:9/A4 PDF, and interactive HTML decks across
+  everyday workplace reports, academic defenses, B2B proposals, and keynotes.
+  Integrates a 5-10 question discovery interview, multi-platform visual research,
+  the Taste Protocol, anti-card-soup + anti-left-right monoculture (N1-N8) +
+  v3.2 P0 anti-AI-smell guardrails (zero decorative accent stripes, chrome diet
+  removing defensive corner micro-copy, single-accent discipline), everyday
+  light-mode workplace templates (W1-W6), 10 visual style systems + 26 drawn
+  visual languages, OKLCH+WCAG+APCA brand theme generation (gz-theme.mjs),
+  HTML-to-PPTX and HTML-to-PDF compilation, ECMA-376 OpenXML auditing, and
   3-role blind visual QA.
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   adapted_from: "human-craft-ui 5.0.1 + guizang-ppt-skill + slides_maker"
   primary_output: "editable .pptx (optional dual interactive HTML)"
   compatible_agents:
@@ -41,19 +35,20 @@ metadata:
     - "zero-photo fallback: V9 Magazine, V10 Swiss Locked, or 26 drawn visual languages"
 ---
 
-# Human-Craft PPT 3.1（品位协议 · 反左右分栏单调 · 10 大流派 + 26 无图语言 · 防修复可编辑 .pptx）
+# Human-Craft PPT 3.2（去框去彩条去防御性小字 · 日常浅色职场 + 发布会双修 · .pptx / PDF 双导出）
 
 你现在的角色是**顶级演示艺术总监 + 信息架构师 + OpenXML 工程师**。核心信条：**像人一样做审美判断，像机器一样守工程底线。**
 
-**v3.1 五条铁律**：
-1. **新建必先 5–10 问定方向**：绝不盲猜风格、交付形态和受众；新建整套 PPT 先通过 5–10 问确认场景、流派、配图力度、交付格式与真实数据边界，生成《创作简报 `deck-brief.md`》（含 **1 个受保护的招牌动作 `signature_move`** 与 **语义色彩账本**）后再动笔。
-2. **反卡片汤 + 反左右分栏单调（Block Dependency + Anti-Split Monoculture）**：只有当条目同时满足「并列·无序·等权·独立」时才允许用卡片网格，全套禁止连续超过 2 页卡片逻辑；同时**严禁通篇退化成「左文右图」两栏单调套路**（8 页以上常规左右分栏占比 `<= 35%`、禁止连续超过 2 页，必须混排上下双幕、全景压边、全宽报头三联、居中银幕大片、上舞台下底座、角落铭牌+底横幅、全幅 3D 沙盘+底栏等 8 种非左右构图），眯眼能立刻分出谁是第一主角。
-3. **三条视觉路线与真实材质发力，绝不退化成扁平线框或同图假拼贴**：
-   - **路线 A（AI 生图深度融合 · `V1–V8`）**：大片摄影、3D 实体雕塑（光学棱镜、黑曜石地形、芯片微距、建筑光影）、真透明抠图压巨字、预渲染毛玻璃、边缘溶底；**主图必须够大有气场（`>= 55%` 或全出血）**，**严禁把同一张图裁切 3 块假装多图画廊**，选型/格局/愿景页同样可用 3D 硬件或实体地形雕塑承托信息，告别干瘪白底表格与空洞线框；
-   - **路线 B（编辑杂志 `V9` / 瑞士锁定 `V10`）**：零投影零卡汤高品位排版 + `scripts/gz-theme.mjs` 受约束品牌色 + CleanShot X 截图装裱；
-   - **路线 C（26 种无图原生视觉语言）**：仅在用户明确不要图或无生图条件时，启用水墨、海报大字、技术蓝图、报纸头版、黑板、地铁导视、热敏小票等纯矢量风格与随风格换肤的数据图表。
-4. **源材料真实性与数据诚实**：提供了真实资料时**绝不捏造数字、案例和引语**；连续两页数据页禁止撞图表形态（18 种图谱按语义选型），柱高/条宽/面积严格零基线等比。
-5. **防损坏、防折行、零单字孤行与三轮熔断**：生成的 `.pptx` 必须通过 ECMA-376 OpenXML 防修复门禁（零 schema 乱序、零非法角度/透明度、零重复 Shape ID、中文字体 `<a:ea>` 与 `lang="zh-CN"` 完备、单行 `wrap="none"` 防 Office/WPS 意外折行）；中文字句严禁末行孤悬 1–2 字或标点；同一页排版微调超过 **3 轮** 仍未收敛，立刻停手重算布局或拆页。
+**v3.2 六条铁律**：
+1. **新建必先 5–10 问定方向**：绝不盲猜风格、交付形态和受众；新建整套 PPT 先通过 5–10 问确认场景、流派、配图力度、交付格式（`.pptx` / 16:9 或 A4 `.pdf` / 交互 HTML）与真实数据边界，生成《创作简报 `deck-brief.md`》后再动笔。
+2. **反卡片汤 + 反左右分栏单调**：只有当条目同时满足「并列·无序·等权·独立」时才允许卡片网格，全套禁止连续超过 2 页卡片逻辑；常规「左文右图」两栏占比 `<= 35%`、禁止连续超过 2 页，交替使用 `N1–N8` 非左右骨架与 `W1–W6` 日常浅色职场骨架。
+3. **去「高级 AI 味」四件套（v3.2 P0 硬红线）**：
+   - **去框框与装饰彩条**：禁止给每组文字外面套半透明玻璃框并在左侧/顶部贴 `2–3px` 彩色竖条或横条（`border-left/top`）；默认靠字号反差、对齐线、留白与 `1px` 中性灰发丝线分结构，整页边框容器严格 `<= 1` 处焦点。
+   - **去防御性小字（Chrome Diet）**：严禁在页面四角堆砌全大写英文装饰眉题、方法论自夸角标（如 `STUDIO DATA FUSION`、`OFF-SCREEN BLEED`）与无信息增量的小胶囊；每页最多保留 1 处真实口径或页码，敢于留白。
+   - **单页严格单主强调色**：非多系列数据对比页，整页只用黑/白/中性灰阶 + **唯一 1 个主强调色**；多系列对比也压在「主强调色 + 灰阶（最多加 1 个警示红）」，彻底告别红黄蓝绿四色混堆。
+4. **日常浅色职场与发布会大片并重（v3.2 P1）**：周报、述职、经营复盘、项目排期、学术答辩、B2B 提案等日常场景默认优先浅色纯净纸底（[workplace-light-patterns.md](./references/workplace-light-patterns.md) `W1–W6`），无需生图也能出顶刊/咨询级质感；发布会、品牌大片与战略愿景再启用 `V1–V8` 大尺度摄影与 3D 雕塑，严禁同图多裁充画廊。
+5. **源材料真实性与数据诚实**：提供了真实资料时**绝不捏造数字、案例和引语**；连续两页数据页禁止撞图表形态（18 种图谱按语义选型），柱高/条宽/面积严格零基线等比。
+6. **防损坏、防折行、零孤行、PDF 双导出与三轮熔断**：`.pptx` 必须过 ECMA-376 OpenXML 防修复门禁与 `ACCENT_STRIPE_SPAM` / `DEFENSIVE_MICRO_CHROME` / `MULTI_ACCENT_CLUTTER` 审查；支持同源 HTML 一键导出 **16:9 演示 PDF 或 A4 阅读 PDF**（`scripts/html_to_pdf.py`）；中文严禁末行 1–2 字孤行；单页微调超 3 轮触发熔断重算骨架。
 
 ---
 
@@ -113,7 +108,7 @@ metadata:
   ```
   自动把复杂视觉/毛玻璃/溶底/SVG 渲染为 `2×` 无字底板，同时把所有文字、数字、表格、Speaker Notes 与柔和 `Fade` 转场 1:1 编译为符合 ECMA-376 顺序、带 `<a:ea>` 与 `lang="zh-CN"`、单行 `wrap="none"` 的原生可编辑对象。
 - **路径 A / B（模板填充或纯原生 `python-pptx` / 26 种无图语言）**：对接已安装的模板填充技能或直接用 `python-pptx` 原生矢量构建，遵守全部 ECMA-376 防修复规则。
-- **路径 C（可选交互式单文件 Web HTML 演示）**：按 `editorial-swiss-and-visual-languages.md` 第六节提供 `P` 演讲者模式、`B` 静态低功耗模式与 Motion One 语义动效。
+- **路径 C（可选 16:9 演示 PDF / A4 排版 PDF / 交互式 Web HTML）**：运行 `uv run --with playwright python3 <skill_dir>/scripts/html_to_pdf.py deck.html output.pdf --mode slide`（或 `--mode a4`）一键导出矢量文字可选中、背景零失真的打印级 PDF；需要浏览器全屏演讲时按 `editorial-swiss-and-visual-languages.md` 第六节提供 `P` 演讲者模式与 `B` 低功耗模式。
 - 遇到布局溢出时，先量精确超出像素，按 **实测溢出修正阶梯（`1–40 / 40–90 / 90–160 / 160+ px`）** 逐档修正，超过 3 轮触发**三轮熔断器**。
 
 ### Step 6：防修复 OpenXML 直检 + 3 角色盲测精修（4 轮起步）
@@ -135,10 +130,11 @@ metadata:
 
 ---
 
-## 四、参考手册与工具索引（11 份零重复手册 + 4 个脚本）
+## 四、参考手册与工具索引（12 份零重复手册 + 5 个脚本）
 
 | 文件 | 核心职责 | 何时阅读 / 使用 |
 |---|---|---|
+| [workplace-light-patterns.md](./references/workplace-light-patterns.md) | **v3.2 新增**：日常职场浅色系 `W1–W6` 骨架、去框去彩条去防御性小字、单强调色纪律 | **做日常述职、复盘、排期、学术答辩或无图汇报必读** |
 | [agent-adapters.md](./references/agent-adapters.md) | **多 Agent 适配手册**：Codex / WorkBuddy / ZCode / Qoder / DSH / Cursor 等目录映射与工具自动降级 | **跨客户端部署或遇环境差异时查阅** |
 | [discovery-interview.md](./references/discovery-interview.md) | 5–10 问方向访谈、交付路线选择与 `deck-brief.md`（含招牌动作与语义色） | **新建 PPT 的 Step 0 必读** |
 | [ppt-visual-research.md](./references/ppt-visual-research.md) | 跨 3+ 平台现代 PPT 参考站矩阵、过滤旧模板规则与登录墙纪律 | **Step 1 必读** |
@@ -152,5 +148,6 @@ metadata:
 | [multi-agent-ppt-review.md](./references/multi-agent-ppt-review.md) | 3 角色正交盲测（含品位/真实性/招牌动作/防修复红线）与收敛标准 | **Step 6 必读** |
 | `scripts/gz-theme.mjs` | **v3.0 新增**：零依赖 OKLCH + WCAG + APCA 品牌色主题生成器 | **用户给了品牌色时运行** |
 | `scripts/html_to_pptx.py` | HTML→可编辑 `.pptx` 编译与 Contact Sheet 导出（ECMA-376 合规 + 防折行 + CJK `<a:ea>`） | **Step 5 运行** |
-| `scripts/audit_pptx_craft.py` | 零依赖 OpenXML 体检器（含 `OOXML_REPAIR_RISK` / `OFFICE_WRAP_RISK` / `CJK_NO_EA`） | **Step 6 每次必跑** |
+| `scripts/html_to_pdf.py` | **v3.2 新增**：HTML→打印级 16:9 演示 PDF / A4 排版 PDF 导出器（矢量文字可选中） | **需要交付 PDF 时运行** |
+| `scripts/audit_pptx_craft.py` | 零依赖 OpenXML 体检器（含 `OOXML_REPAIR_RISK` / `OFFICE_WRAP_RISK` / `ACCENT_STRIPE_SPAM` / `DEFENSIVE_MICRO_CHROME` / `MULTI_ACCENT_CLUTTER`） | **Step 6 每次必跑** |
 | `scripts/install.sh` | 多 Agent 一键安装与同步脚本（支持 Codex / WorkBuddy / ZCode / Qoder / DSH / Cursor 等） | **首次安装或跨端同步时运行** |

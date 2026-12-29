@@ -622,9 +622,34 @@ def audit_pptx(pptx_path: Path, mode: str, level: str) -> dict:
             text_boxes: list[tuple[Rect, str, list[float]]] = []
             layout_boxes: list[Rect] = []
             round_rect_count = 0
+            accent_stripe_count = 0
+            defensive_micro_count = 0
+            slide_accent_hues: set[int] = set()
             slide_cjk = 0
             slide_words = 0
             has_table = False
+
+            def _record_accent_hue(hex_val: Optional[str]) -> None:
+                if not hex_val or len(hex_val) != 6:
+                    return
+                try:
+                    r_v, g_v, b_v = int(hex_val[0:2], 16) / 255.0, int(hex_val[2:4], 16) / 255.0, int(hex_val[4:6], 16) / 255.0
+                except ValueError:
+                    return
+                mx, mn = max(r_v, g_v, b_v), min(r_v, g_v, b_v)
+                delta = mx - mn
+                sat = 0.0 if mx == 0 else delta / mx
+                if sat < 0.35 or mx < 0.25:
+                    return  # ignore neutral white/black/grey
+                if delta == 0:
+                    return
+                if mx == r_v:
+                    hue = (60 * ((g_v - b_v) / delta)) % 360
+                elif mx == g_v:
+                    hue = (60 * ((b_v - r_v) / delta + 2)) % 360
+                else:
+                    hue = (60 * ((r_v - g_v) / delta + 4)) % 360
+                slide_accent_hues.add(int(hue // 35))
 
             for elem in iter_top_shapes(sp_tree):
                 tag = elem.tag.split("}")[-1]
@@ -658,13 +683,32 @@ def audit_pptx(pptx_path: Path, mode: str, level: str) -> dict:
                                 )
                             )
                     prst = sp_pr.find("a:prstGeom", NS) if sp_pr is not None else None
+                    fill_hex = solid_fill_hex(sp_pr)
+                    _record_accent_hue(fill_hex)
                     if prst is not None and prst.attrib.get("prst") == "roundRect":
                         if rect and rect.w >= 1.2 and rect.h >= 0.8:
                             round_rect_count += 1
+                    # Detect decorative narrow vertical/horizontal colored accent stripes (border-left/top AI tell)
+                    if rect and fill_hex and fill_hex not in ("FFFFFF", "000000", "F5F5F5", "E5E7EB", "CBD5E1"):
+                        is_v_stripe = rect.w <= 0.09 and rect.h >= 0.45 and rect.h <= 4.0
+                        is_h_stripe = rect.h <= 0.09 and rect.w >= 0.45 and rect.w <= 4.5
+                        if (is_v_stripe or is_h_stripe) and not extract_text_and_metrics(elem)[0]:
+                            accent_stripe_count += 1
 
                     txt, sizes, fonts = extract_text_and_metrics(elem)
                     all_fonts.update(fonts)
                     if txt and rect:
+                        # Detect defensive ALL-CAPS English micro-chrome in corners/edges
+                        stripped = txt.strip()
+                        if (
+                            sizes
+                            and max(sizes) <= 11.5
+                            and len(stripped) >= 12
+                            and not CJK_RE.search(stripped)
+                            and stripped == stripped.upper()
+                            and re.search(r"[A-Z]{4,}", stripped)
+                        ):
+                            defensive_micro_count += 1
                         # Skip header chrome / footer / slide number strip for strict body checks
                         is_footer = (rect.y >= slide_h * 0.87 or rect.y <= 0.55) and len(txt) <= 45
                         cjk, words = count_units(txt)
@@ -828,6 +872,42 @@ def audit_pptx(pptx_path: Path, mode: str, level: str) -> dict:
                         label,
                         f"单页出现 {round_rect_count} 个大尺寸圆角矩形卡片。",
                         "改用无框微色阶分层、极坐标/破边构图或发丝线排版，告别圆角积木汤。",
+                    )
+                )
+
+            # v3.2 P0: Decorative accent stripe spam check
+            if accent_stripe_count >= 3:
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "ACCENT_STRIPE_SPAM",
+                        label,
+                        f"单页出现 {accent_stripe_count} 处窄彩色竖向/横向装饰条（典型 AI 卡片装饰味）。",
+                        "删掉每组文字左缘/顶缘的彩色装饰条，改用字号层级、对齐轴线与 1px 中性发丝线区分结构。",
+                    )
+                )
+
+            # v3.2 P0: Defensive ALL-CAPS micro-chrome clutter check
+            if defensive_micro_count >= 3:
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "DEFENSIVE_MICRO_CHROME",
+                        label,
+                        f"单页堆砌了 {defensive_micro_count} 处全大写小字英文装饰角标/眉题（繁琐防御性小字）。",
+                        "删除四角无信息增量的英文装饰标签与自夸角标，每页最多保留 1 处真实数据口径或页码。",
+                    )
+                )
+
+            # v3.2 P0: Multi-accent color clutter check
+            if len(slide_accent_hues) >= 4:
+                findings.append(
+                    Finding(
+                        "WARN",
+                        "MULTI_ACCENT_CLUTTER",
+                        label,
+                        f"单页同时混用 {len(slide_accent_hues)} 种高饱和色相（多色堆砌易显 AI 仪表盘感）。",
+                        "收敛为「黑白灰阶 + 1 个主强调色」（必要时最多加 1 个警示红），其余系列退回中性灰。",
                     )
                 )
 
